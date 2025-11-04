@@ -1,0 +1,1 @@
+# automacao-resumo-email-n8n
