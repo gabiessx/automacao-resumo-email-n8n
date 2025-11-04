@@ -1,0 +1,169 @@
+{
+  "name": "ia-email",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -400,
+        -80
+      ],
+      "id": "948c1966-7c48-421d-9f2a-77a97280fede",
+      "name": "Gmail Trigger",
+      "alwaysOutputData": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qIHh1c3YGEKQKtEg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "24e0170e-56a6-424a-bbe8-9c5d06b3de19",
+              "name": "email",
+              "value": "={{ $json.From }}",
+              "type": "string"
+            },
+            {
+              "id": "7a8a40e5-b01e-4abe-a2e6-a29b2c17cf95",
+              "name": "titulo_email",
+              "value": "={{ $json.Subject }}",
+              "type": "string"
+            },
+            {
+              "id": "0fb72aea-38d1-40a7-9c45-12c81f7d6073",
+              "name": "corpo_email",
+              "value": "={{ $json.snippet }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        -80
+      ],
+      "id": "079fe17b-b29d-46bd-a200-8d772ce7ba31",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Atue como um especialista em resumir email.\n\nRecebi o seguinte email:\n {{ $json.corpo_email }}\n\nresuma esse email em apenas 1 paragrafo.",
+              "role": "model"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        16,
+        -80
+      ],
+      "id": "b6ffedd0-1292-4675-aef9-f6c281187cdc",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0HYk8xN0fOSY1XlQ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+5589994512552",
+        "to": "+5589994512552",
+        "message": "=ia-email: {{ $json.content.parts[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sms77",
+      "typeVersion": 1,
+      "position": [
+        368,
+        -80
+      ],
+      "id": "932fa91e-7868-4d43-a895-9fd2bea6ce79",
+      "name": "Send an SMS",
+      "credentials": {
+        "sms77Api": {
+          "id": "G6ZXAcFwJQlNyNXm",
+          "name": "seven account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a97a54ae-3edd-4e16-bbd0-26ed0f59b34f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "420039225cea9c7784ea7de0dc0c88911fa692d55a6e82ea4b55e288b74a5679"
+  },
+  "id": "HPjxefCvueerTYoj",
+  "tags": []
+}
