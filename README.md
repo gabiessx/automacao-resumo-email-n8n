@@ -4,13 +4,13 @@ Este fluxo no **n8n** automatiza o processo de leitura e resumo de e-mails receb
 
 ## 🔗 Como funciona
 1. O n8n intercepta novos e-mails recebidos via Gmail;
-2. O conteúdo é enviado para uma **IA** (OpenAI), que gera um **resumo do e-mail**;
+2. O conteúdo é enviado para uma **IA** (Google AI Studio), que gera um **resumo do e-mail**;
 3. O resumo é enviado para o **Seven.io**, que dispara um **SMS** com o resumo direto no celular.
 
 ## 🧠 Tecnologias e integrações
 - **n8n** (automação no-code)
 - **Gmail API**
-- **OpenAI API**
+- **Google AI Studio API**
 - **Seven.io API**
 
 ## 💡 Objetivo
